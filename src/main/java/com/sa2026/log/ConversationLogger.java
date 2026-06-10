@@ -42,7 +42,7 @@ public class ConversationLogger {
     }
 
     public void logAssistant(String iteration, String step, String content,
-                             Long promptTokens, Long completionTokens, Long totalTokens,
+                             Integer promptTokens, Integer completionTokens, Integer totalTokens,
                              Long elapsedMs) {
         write(iteration, entry("assistant", iteration, step, content,
                 promptTokens, completionTokens, totalTokens, elapsedMs));
@@ -56,7 +56,7 @@ public class ConversationLogger {
     }
 
     private Map<String, Object> entry(String role, String iteration, String step, String content,
-                                      Long pt, Long ct, Long tt, Long elapsedMs) {
+                                      Integer pt, Integer ct, Integer tt, Long elapsedMs) {
         Map<String, Object> e = new LinkedHashMap<>();
         e.put("timestamp", Instant.now().toString());
         e.put("iteration", iteration);

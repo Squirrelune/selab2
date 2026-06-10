@@ -45,9 +45,9 @@ public class ArchitectAgent {
         AssistantMessage assistant = response.getResult().getOutput();
         history.add(assistant);
 
-        Long promptTokens = response.getMetadata().getUsage().getPromptTokens();
-        Long completionTokens = response.getMetadata().getUsage().getCompletionTokens();
-        Long totalTokens = response.getMetadata().getUsage().getTotalTokens();
+        Integer promptTokens = response.getMetadata().getUsage().getPromptTokens();
+        Integer completionTokens = response.getMetadata().getUsage().getCompletionTokens();
+        Integer totalTokens = response.getMetadata().getUsage().getTotalTokens();
 
         logger.logAssistant(iteration, step, assistant.getText(),
                 promptTokens, completionTokens, totalTokens, elapsedMs);
@@ -64,7 +64,7 @@ public class ArchitectAgent {
         return history.size();
     }
 
-    public record AgentTurn(String text, Long promptTokens, Long completionTokens,
-                            Long totalTokens, long elapsedMs) {
+    public record AgentTurn(String text, Integer promptTokens, Integer completionTokens,
+                            Integer totalTokens, long elapsedMs) {
     }
 }
