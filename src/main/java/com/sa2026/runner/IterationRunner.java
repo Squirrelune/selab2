@@ -25,8 +25,8 @@ public abstract class IterationRunner {
 
     public final void run() {
         String iter = String.valueOf(iterationNumber());
-        log.info("=== Starting Iteration {} ({}) ===", iter, iterationTitle());
-        agent.resetHistory();
+        log.info("=== Starting Iteration {} ({}) — agent history size on entry={} ===",
+                iter, iterationTitle(), agent.historySize());
         logger.logSystem(iter, "Iteration " + iter + " — " + iterationTitle());
 
         for (StepDefinition step : steps()) {

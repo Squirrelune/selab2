@@ -1,6 +1,8 @@
 package com.sa2026;
 
+import com.sa2026.agent.ArchitectAgent;
 import com.sa2026.runner.Iteration1Runner;
+import com.sa2026.runner.Iteration2Runner;
 import com.sa2026.runner.IterationRunner;
 import org.springframework.boot.CommandLineRunner;
 import org.springframework.boot.SpringApplication;
@@ -25,9 +27,14 @@ public class HotelPricingArchitectApp implements CommandLineRunner {
     @Override
     public void run(String... args) throws Exception {
         List<Integer> iterations = parseIterations(args);
+        // Reset agent history once per process; iterations within a single
+        // invocation share context, which is required by ADD 3.0 (later
+        // iterations build on artefacts from earlier ones).
+        ctx.getBean(ArchitectAgent.class).resetHistory();
         for (int n : iterations) {
             IterationRunner runner = switch (n) {
                 case 1 -> ctx.getBean(Iteration1Runner.class);
+                case 2 -> ctx.getBean(Iteration2Runner.class);
                 default -> throw new IllegalArgumentException(
                         "Iteration " + n + " not yet implemented");
             };
