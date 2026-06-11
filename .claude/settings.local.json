@@ -1,0 +1,10 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(mvn -v)",
+      "Bash(mvn package *)",
+      "Bash(java -version)",
+      "Bash(mvn -version)"
+    ]
+  }
+}
