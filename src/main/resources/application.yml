@@ -5,8 +5,8 @@ spring:
     web-application-type: none
   ai:
     openai:
-      api-key: sk_irv3KiZjK9HVXxho2JiM0stAvCItCC5oOhy6h8iy3Yc
-      base-url: https://api.ppio.com/openai
+      api-key: 
+      base-url: 
       chat:
         options:
           model: pa/gpt-5.4
