@@ -5,11 +5,11 @@ spring:
     web-application-type: none
   ai:
     openai:
-      api-key: 
-      base-url: 
+      api-key: sk_irv3KiZjK9HVXxho2JiM0stAvCItCC5oOhy6h8iy3Yc
+      base-url: https://api.ppio.com/openai
       chat:
         options:
-          model: gpt-5.4
+          model: pa/gpt-5.4
           temperature: 0.2
 
 agent:

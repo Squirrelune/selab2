@@ -4,7 +4,8 @@
       "Bash(mvn -v)",
       "Bash(mvn package *)",
       "Bash(java -version)",
-      "Bash(mvn -version)"
+      "Bash(mvn -version)",
+      "Bash(python -c ' *)"
     ]
   }
 }
